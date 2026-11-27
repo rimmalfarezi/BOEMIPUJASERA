@@ -45,3 +45,4 @@ Implemented source (not yet integrated or production-tested): guest session, QR 
 
 Not implemented or incomplete: Excel XLSX export; full report dimensions, server-side pagination and unrestricted analytics; full shadcn/ui, Motion, TanStack Query and React Hook Form adoption; generated DB types; complete notification unread workflow; fine-grained outlet identity/themes; public catalog live channel; discount approval; physical-table selector in POS (free-text label only); payment gateway; user invite UI (script only), comprehensive settings/branding/announcements/system health; password reset integration verification; full auditing, CSP, MFA/step-up, backup recovery drills; complete automated integration/e2e coverage. Review `docs/RELEASE.md` and `docs/TESTING.md` before any operational use.
 # BOEMIPUJASERA
+# BOEMIPUJASERA
