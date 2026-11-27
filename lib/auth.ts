@@ -1,0 +1,2 @@
+import {db} from './supabase/server';import {redirect} from 'next/navigation';
+export async function manager(role?:'super_admin'|'merchant'){const client=await db();const {data:{user}}=await client.auth.getUser();if(!user)redirect('/login');const {data:p}=await client.from('profiles').select('role,active').eq('id',user.id).maybeSingle();if(!p?.active)redirect('/login?error=access');if(role&&p.role!==role)redirect(p.role==='super_admin'?'/admin':'/merchant');return {client,user,role:p.role as 'super_admin'|'merchant'};}

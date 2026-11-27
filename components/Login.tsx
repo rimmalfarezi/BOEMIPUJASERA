@@ -1,0 +1,2 @@
+'use client';import {useState} from 'react';import {Captcha} from './Captcha';import {login} from '@/app/actions';
+export default function Login(){const [token,setToken]=useState('');return <form action={login} className="stack"><label>Email<input name="email" type="email" required autoComplete="username"/></label><label>Kata sandi<input name="password" type="password" required autoComplete="current-password"/></label><Captcha onToken={setToken}/><input type="hidden" name="captcha" value={token}/><button disabled={!token}>Masuk</button></form>}

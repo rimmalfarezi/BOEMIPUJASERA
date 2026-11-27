@@ -1,0 +1,5 @@
+import {db} from '@/lib/supabase/server';
+export type Child={id:string;order_id:string;outlet_id:string;reference:number;status:string;total:number;customer_name:string;table_label:string;created_at:string;outlets:{name:string;prefix:string}|null;order_items:{id:string;name:string;quantity:number;note:string;total:number;order_item_modifiers:{name:string;price:number}[]}[]};
+export type PaymentSummary={paid:number;refunded:number;balance:number;status:string};
+export const childSelect='id,order_id,outlet_id,reference,status,total,customer_name,table_label,created_at,outlets(name,prefix),order_items(id,name,quantity,note,total,order_item_modifiers(name,price))';
+export async function paymentSummaries(c:Awaited<ReturnType<typeof db>>,rows:Child[]){const results:{row:Child;payment:PaymentSummary|null}[]=new Array(rows.length);let next=0;await Promise.all(Array.from({length:Math.min(8,rows.length)},async()=>{while(next<rows.length){const index=next++;const row=rows[index];const {data,error}=await c.rpc('payment_summary',{p_id:row.id});results[index]={row,payment:error?null:data as PaymentSummary}}}));return results}

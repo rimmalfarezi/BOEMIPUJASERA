@@ -1,0 +1,1 @@
+'use client';export default function ErrorPage({reset}:{reset:()=>void}){return <main className="shell stack"><h1>Terjadi kendala</h1><p>Permintaan tidak dapat diproses. Periksa koneksi dan hak akses.</p><button onClick={reset}>Coba lagi</button></main>}

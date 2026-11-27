@@ -1,0 +1,2 @@
+import Link from 'next/link';
+import Login from '@/components/Login';export default async function Page({searchParams}:{searchParams:Promise<{error?:string}>}){const {error}=await searchParams;return <main className="shell" style={{maxWidth:480}}><div className="card stack"><h1>Masuk pengelola</h1><p className="muted">Akun khusus merchant dan administrator.</p>{error&&<p className="error">Login gagal atau akun tidak memiliki akses.</p>}<Login/><Link href="/forgot-password">Lupa kata sandi?</Link></div></main>}

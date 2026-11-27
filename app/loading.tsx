@@ -1,0 +1,1 @@
+export default function Loading(){return <main className="shell stack" aria-busy="true"><div className="card" style={{minHeight:120}}>Memuat…</div><div className="gridcards">{[1,2,3].map(i=><div className="card" key={i} style={{height:140,background:'#eee8dc'}}/>)}</div></main>}

@@ -1,0 +1,1 @@
+const keys=['NEXT_PUBLIC_SUPABASE_URL','NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY','NEXT_PUBLIC_TURNSTILE_SITE_KEY'];const missing=keys.filter(k=>!process.env[k]);if(missing.length){console.error('Missing: '+missing.join(', '));process.exit(1)}new URL(process.env.NEXT_PUBLIC_SUPABASE_URL);console.log('Required public configuration present');
