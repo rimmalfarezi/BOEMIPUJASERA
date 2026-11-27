@@ -1,0 +1,3 @@
+'use client';import {useSyncExternalStore} from 'react';import {ScanLine} from 'lucide-react';import {useCart} from '@/features/cart';
+const subscribe=()=>()=>{};const getClient=()=>true;const getServer=()=>false;
+export function TableSessionNotice(){const ready=useSyncExternalStore(subscribe,getClient,getServer);const session=useCart(s=>s.session);const table=useCart(s=>s.table);return <div className="notice row"><ScanLine size={22}/><div><strong>{ready&&session?'Meja '+table:'Pesan dari meja'}</strong><p>{ready&&session?'Pilih outlet, lalu tambahkan menu ke keranjang. Sesi diperiksa kembali saat checkout.':'Lihat menu bebas. Pindai QR meja untuk mengirim pesanan.'}</p></div></div>}
